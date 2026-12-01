@@ -1,6 +1,7 @@
 # UI Design System — Arabic Only
 
-> **Status:** Arabic-only/RTL/Almarai/no Livewire confirmed by owner; tokens, Tailwind/Alpine and screens proposed.
+> **Superseded (2026-12-01):** `docs/DESIGN.md` is the canonical visual specification. Where the two differ (tokens, layout, components), DESIGN.md wins. Keep this file only for navigation labels, representative screen content and status label samples.
+> **Status:** Arabic-only/RTL/Almarai/no Livewire confirmed by owner; Tailwind 4 + Alpine.js and self-hosted Almarai confirmed 2026-12-01 (`DECISIONS.md`, Phase 1 decisions); tokens and screens proposed.
 > **Authoritative for:** UI rules, tokens, shared components, representative screens, navigation, Arabic status labels.
 > **See also:** PROJECT_CONSTITUTION.md §9, PRD.md (Prototype scope), TESTING_STRATEGY.md T29. Index: `docs/README.md`.
 

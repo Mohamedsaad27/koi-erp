@@ -41,7 +41,7 @@ Never read all of `docs/` for a routine task. Never skip a relevant financial, i
 | Ledger, posting, periods | `docs/ACCOUNTING_RULES.md` §1–§4; schema Finance rows |
 | Reports, dashboard | `docs/ACCOUNTING_RULES.md` §5, §6; `docs/PRD.md` REP-01/02 |
 | Migrations, models, indexes | `docs/DATABASE_SCHEMA.md` (owning rows + "Integrity and indexes" + "Migration order") |
-| UI, Blade, translations | `docs/UI_DESIGN_SYSTEM.md` |
+| UI, Blade, CSS, layouts, components, translations | `docs/DESIGN.md` — **read before every UI change** (canonical; supersedes `docs/UI_DESIGN_SYSTEM.md`) |
 | Website API, webhooks, outbox | `docs/API_SPECIFICATION.md` |
 | Auth, permissions, attachments, audit | `docs/PROJECT_CONSTITUTION.md` §8; `docs/PRD.md` Roles |
 | Tests, acceptance | `docs/TESTING_STRATEGY.md` (relevant T-IDs) |
@@ -86,7 +86,7 @@ These KOI rules take precedence over generic Laravel defaults elsewhere in this 
 - Server-rendered Blade. Arabic-only UI, full RTL (`lang="ar" dir="rtl"`), Almarai font.
 - Forbidden: Livewire, React, Vue, Angular, Inertia.js, any SPA, microservices, event sourcing.
 - No mandatory full DDD/Clean Architecture layers, no generic or per-model repositories, no empty scaffolding, no speculative packages.
-- Tailwind CSS and Alpine.js/vanilla JS are proposed defaults, not owner approvals; see `docs/DECISIONS.md`.
+- UI tooling (confirmed 2026-12-01): Tailwind CSS 4 and Alpine.js/vanilla JS, Almarai self-hosted (no font CDN). PHPUnit on MySQL for tests.
 - Modules own their writes. Cross-module work goes through public Actions/Services; never write another module's tables or internal models. Shared/Core never depends on feature modules. No circular dependencies.
 - Technical identifiers, code and docs are English. Every user-facing string is Arabic: labels, validation, notifications, errors, statuses, emails and printed documents.
 
@@ -219,6 +219,16 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 
 - Laravel can be deployed using [Laravel Cloud](https://cloud.laravel.com/), which is the fastest way to deploy and scale production Laravel applications.
 - Activate the `deploying-to-cloud` skill whenever deploying to Laravel Cloud, configuring Cloud environments or resources, using the Cloud CLI, or troubleshooting Cloud deployments.
+
+=== tests rules ===
+
+# Test Enforcement
+
+- Add or update tests for behavior and logic changes when a test provides meaningful regression coverage.
+- Pure copy, styling, and layout-only changes do not require new or updated tests.
+- When test coverage applies, run the affected tests and ensure they pass.
+- Test the changed behavior and its important failure modes, but do not add tests beyond them.
+- Read the `testing-best-practices` skill before writing tests.
 
 === laravel/core rules ===
 

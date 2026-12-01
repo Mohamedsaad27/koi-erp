@@ -1,9 +1,148 @@
 @import 'tailwindcss';
+@import './fonts.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+@source '../../app/Modules/**/*.blade.php';
+@source '../../app/Shared/**/*.blade.php';
 
+/*
+| Design tokens: single source of truth, docs/DESIGN.md §4.
+| Use the Tailwind utilities these generate (bg-primary, text-muted, border-line,
+| rounded-card, …); do not hard-code colours in views.
+*/
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Almarai', ui-sans-serif, system-ui, sans-serif;
+
+    --color-primary: #183d38;
+    --color-primary-hover: #24544c;
+    --color-secondary: #38796d;
+    --color-accent: #d4b69d;
+    --color-canvas: #f7f8f5;
+    --color-surface: #ffffff;
+    --color-ink: #1f2937;
+    --color-heading: #172c29;
+    --color-muted: #64748b;
+    --color-line: #e3e7e5;
+    --color-input: #b7c2be;
+    --color-focus: #38796d;
+
+    --color-success: #166534;
+    --color-success-tint: #dcfce7;
+    --color-warning: #92400e;
+    --color-warning-tint: #fef3c7;
+    --color-danger: #b91c1c;
+    --color-danger-tint: #fee2e2;
+    --color-info: #075985;
+    --color-info-tint: #e0f2fe;
+    --color-neutral: #475569;
+    --color-neutral-tint: #f1f5f9;
+
+    --radius-card: 10px;
+    --radius-control: 8px;
+    --radius-chip: 6px;
+
+    --shadow-card: 0 2px 6px rgba(24, 61, 56, 0.04);
+
+    /* Typography roles (size / line height). */
+    --text-page-title: 26px;
+    --text-page-title--line-height: 38px;
+    --text-section: 18px;
+    --text-section--line-height: 28px;
+    --text-body: 14px;
+    --text-body--line-height: 24px;
+    --text-helper: 13px;
+    --text-helper--line-height: 21px;
+    --text-kpi: 28px;
+    --text-kpi--line-height: 40px;
+}
+
+@layer base {
+    html {
+        font-family: var(--font-sans);
+    }
+
+    /* Root stays 16px so Tailwind's rem spacing matches the 4/8/…/40px scale. */
+    body {
+        background-color: var(--color-canvas);
+        color: var(--color-ink);
+        font-size: var(--text-body);
+        line-height: var(--text-body--line-height);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-focus);
+        outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            transition-duration: 0.01ms !important;
+            animation-duration: 0.01ms !important;
+        }
+    }
+}
+
+@layer components {
+    /* Form controls: 44px high, 8px radius, neutral border (DESIGN.md §7.3). */
+    .form-control {
+        display: block;
+        width: 100%;
+        min-height: 44px;
+        padding-inline: 12px;
+        border: 1px solid var(--color-input);
+        border-radius: var(--radius-control);
+        background-color: var(--color-surface);
+        color: var(--color-ink);
+        font-size: 14px;
+        text-align: start;
+        transition: border-color 0.15s;
+    }
+
+    .form-control:hover {
+        border-color: var(--color-muted);
+    }
+
+    .form-control:focus {
+        outline: 2px solid var(--color-focus);
+        outline-offset: 1px;
+        border-color: var(--color-focus);
+    }
+
+    .form-control[aria-invalid='true'] {
+        border-color: var(--color-danger);
+    }
+
+    .form-control:disabled {
+        background-color: var(--color-neutral-tint);
+        color: var(--color-muted);
+        cursor: not-allowed;
+    }
+
+    /* Native select arrow sits on the left in RTL. */
+    select.form-control {
+        appearance: none;
+        padding-inline-end: 40px;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-size: 18px;
+        background-position: left 12px center;
+    }
+
+    textarea.form-control {
+        min-height: 104px;
+        padding-block: 10px;
+    }
+
+    .tabular-nums-ltr {
+        font-variant-numeric: tabular-nums;
+        direction: ltr;
+        unicode-bidi: isolate;
+    }
+}
+
+[x-cloak] {
+    display: none !important;
 }

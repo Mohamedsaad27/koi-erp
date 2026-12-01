@@ -22,7 +22,8 @@ If two documents conflict, the conflict is recorded in `DECISIONS.md` ("Document
 | `DATABASE_SCHEMA.md` | Tables, constraints, indexes, migration order | Logical design |
 | `MODULE_ARCHITECTURE.md` | Module layout, layers, registration, boundaries | Confirmed in principle (ADR 0001) |
 | `MODULE_DEPENDENCIES.md` | Module ownership and allowed call direction | Proposed |
-| `UI_DESIGN_SYSTEM.md` | Arabic RTL UI rules, tokens, components, screens | Mixed: see header |
+| `DESIGN.md` | Visual specification: tokens, shell, forms, tables, dashboard, components, accessibility. Read before every UI change | Canonical (adopted 2026-12-01); tokens proposed |
+| `UI_DESIGN_SYSTEM.md` | Superseded by `DESIGN.md`; still the source for navigation labels, representative screen content and status label samples | Superseded 2026-12-01 |
 | `API_SPECIFICATION.md` | Website integration contract | Proposed; unverified |
 | `TESTING_STRATEGY.md` | Test approach, scenarios `T01`–`T35`, UAT | Proposed |
 | `DEVELOPMENT_ROADMAP.md` | Phases and exit gates | Proposed |

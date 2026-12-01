@@ -11,7 +11,7 @@ These KOI rules take precedence over generic Laravel defaults elsewhere in this 
 - Server-rendered Blade. Arabic-only UI, full RTL (`lang="ar" dir="rtl"`), Almarai font.
 - Forbidden: Livewire, React, Vue, Angular, Inertia.js, any SPA, microservices, event sourcing.
 - No mandatory full DDD/Clean Architecture layers, no generic or per-model repositories, no empty scaffolding, no speculative packages.
-- Tailwind CSS and Alpine.js/vanilla JS are proposed defaults, not owner approvals; see `docs/DECISIONS.md`.
+- UI tooling (confirmed 2026-12-01): Tailwind CSS 4 and Alpine.js/vanilla JS, Almarai self-hosted (no font CDN). PHPUnit on MySQL for tests.
 - Modules own their writes. Cross-module work goes through public Actions/Services; never write another module's tables or internal models. Shared/Core never depends on feature modules. No circular dependencies.
 - Technical identifiers, code and docs are English. Every user-facing string is Arabic: labels, validation, notifications, errors, statuses, emails and printed documents.
 

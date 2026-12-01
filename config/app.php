@@ -67,6 +67,12 @@ return [
 
     'timezone' => env('APP_TIMEZONE', 'UTC'),
 
+    /*
+    | KOI: timestamps are stored in UTC (above) and shown to staff in this
+    | timezone. Business dates are plain date columns and are not converted.
+    */
+
+    'display_timezone' => env('APP_DISPLAY_TIMEZONE', 'Africa/Cairo'),
 
     /*
     |--------------------------------------------------------------------------
