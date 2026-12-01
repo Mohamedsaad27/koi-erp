@@ -21,6 +21,14 @@ final class DisplayTime
         return self::format($value, 'd/m/Y');
     }
 
+    /**
+     * Calendar dates (business dates) have no time zone; format without conversion.
+     */
+    public static function calendarDate(?DateTimeInterface $value): string
+    {
+        return $value === null ? '—' : $value->format('d/m/Y');
+    }
+
     private static function format(?DateTimeInterface $value, string $pattern): string
     {
         if ($value === null) {

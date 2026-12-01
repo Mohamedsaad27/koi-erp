@@ -10,7 +10,7 @@ Each phase is a tested vertical slice; no calendar commitment. Do not start all 
 |---|---|---|
 | 0 | Inspect website/repo, confirm versions, ownership, tax and accounting decisions; six-screen UI prototype | Agreed decisions and scope, representative UI patterns |
 | 1 | Laravel/MySQL setup, module providers, staff auth, Arabic shell, audit, test/CI foundation | Fresh install, Arabic login, unauthorized access denied |
-| 2 | Catalog, suppliers, customers, locations, reference accounts, decimal and journal posting primitives | Unique SKU, supplier offers separate, balanced ledger tests |
+| 2 | 2A: decimal and journal posting primitives, chart of accounts, treasury accounts. 2B: catalog, suppliers, customers, locations | Unique SKU, supplier offers separate, balanced ledger tests |
 | 3 | Purchasing, ownership/receipt, payment, inventory valuation/reservations and movements | Partial receipts, duplicate invoices, weighted average and rollback reconcile |
 | 4 | Sales channels, allocation, dispatch, delivery, cancellation, returns | End-to-end wholesale and COD sale with historical cost; no negative stock |
 | 5 | Shipping, courier settlement, discrepancies, expenses, treasury | Partial/duplicate settlement tests, no repeated revenue/fees, expense reports |

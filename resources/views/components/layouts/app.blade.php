@@ -54,6 +54,44 @@
                     </x-nav-link>
                 </x-nav-group>
 
+                <x-nav-group :caption="__('ui.nav.groups.catalog')">
+                    <x-nav-link :href="route('catalog.products.index')" icon="box" :active="request()->routeIs('catalog.products.*', 'catalog.variants.*')">
+                        {{ __('ui.nav.products') }}
+                    </x-nav-link>
+                    <x-nav-link :href="route('catalog.categories.index')" icon="menu" :active="request()->routeIs('catalog.categories.*')">
+                        {{ __('ui.nav.categories') }}
+                    </x-nav-link>
+                    <x-nav-link :href="route('catalog.brands.index')" icon="shield" :active="request()->routeIs('catalog.brands.*')">
+                        {{ __('ui.nav.brands') }}
+                    </x-nav-link>
+                    <x-nav-link :href="route('inventory.locations.index')" icon="home" :active="request()->routeIs('inventory.locations.*')">
+                        {{ __('ui.nav.locations') }}
+                    </x-nav-link>
+                </x-nav-group>
+
+                <x-nav-group :caption="__('ui.nav.groups.partners')">
+                    <x-nav-link :href="route('suppliers.index')" icon="truck" :active="request()->routeIs('suppliers.*')">
+                        {{ __('ui.nav.suppliers') }}
+                    </x-nav-link>
+                    <x-nav-link :href="route('customers.index')" icon="user" :active="request()->routeIs('customers.*')">
+                        {{ __('ui.nav.customers') }}
+                    </x-nav-link>
+                </x-nav-group>
+
+                @can('view-finance')
+                    <x-nav-group :caption="__('ui.nav.groups.finance')">
+                        <x-nav-link :href="route('finance.journals.index')" icon="receipt" :active="request()->routeIs('finance.journals.*')">
+                            {{ __('ui.nav.journals') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('finance.financial-accounts.index')" icon="wallet" :active="request()->routeIs('finance.financial-accounts.*')">
+                            {{ __('ui.nav.financial_accounts') }}
+                        </x-nav-link>
+                        <x-nav-link :href="route('finance.accounts.index')" icon="chart" :active="request()->routeIs('finance.accounts.*')">
+                            {{ __('ui.nav.chart_of_accounts') }}
+                        </x-nav-link>
+                    </x-nav-group>
+                @endcan
+
                 @can('manage-users')
                     <x-nav-group :caption="__('ui.nav.groups.settings')">
                         <x-nav-link :href="route('access.users.index')" icon="users" :active="request()->routeIs('access.users.*')">

@@ -2,6 +2,8 @@
 
 namespace Database\Seeders;
 
+use App\Modules\Finance\Database\Seeders\ChartOfAccountsSeeder;
+use App\Modules\Inventory\Database\Seeders\SystemLocationsSeeder;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -12,6 +14,9 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        //
+        $this->call([
+            ChartOfAccountsSeeder::class,
+            SystemLocationsSeeder::class,
+        ]);
     }
 }
