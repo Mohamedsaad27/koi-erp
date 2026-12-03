@@ -5,7 +5,7 @@
 > **See also:** DEVELOPMENT_ROADMAP.md, TESTING_STRATEGY.md, DECISIONS.md. Index: `docs/README.md`.
 
 ## Context
-Internal web application for 1–2 staff. Existing custom website sells COD; pharmacies buy wholesale cash. Multiple suppliers issue separate invoices; goods are physically held at supplier locations. Expenses include shipping, hosting and developer costs. Ownership timing not yet confirmed; support separate owned stock and supplier availability. Arabic-only RTL Almarai. EGP.
+Internal web application for 1–2 staff. Existing custom website sells COD; pharmacies buy wholesale cash. Multiple suppliers issue separate invoices; since 2026-12-02 goods are bought for cash and kept in KOI's single warehouse (DECISIONS.md, Phase 3 decisions). Expenses include shipping, hosting and developer costs. Ownership timing not yet confirmed; support separate owned stock and supplier availability. Arabic-only RTL Almarai. EGP.
 
 ## Roles
 Owner: all operations, financial reports, approval/reversal, configuration. Operations: master data, draft purchases, fulfillment, shipment and expense entry; proposed restriction on financial posting/report access. Owner-only deployment/administration. No public account registration.

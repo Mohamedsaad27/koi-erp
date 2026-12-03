@@ -16,4 +16,10 @@ return [
         'rounding' => env('KOI_MONEY_ROUNDING', 'half_up'),
     ],
 
+    // Contact details printed in the footer of printed documents.
+    'contact' => [
+        'whatsapp' => '+201043123151',
+        'website' => 'koi-cosmetics.com',
+    ],
+
 ];

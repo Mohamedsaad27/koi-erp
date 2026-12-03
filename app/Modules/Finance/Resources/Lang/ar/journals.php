@@ -42,11 +42,15 @@ return [
     // Source types and purposes are registered here by each posting module.
     'sources' => [
         'journal_entry' => 'قيد يومية',
+        'purchase_invoice' => 'فاتورة شراء',
+        'sales_order' => 'فاتورة بيع',
         'other' => 'مصدر آخر',
     ],
 
     'purposes' => [
         'reversal' => 'عكس قيد',
+        'cash_purchase' => 'شراء نقدي',
+        'cash_sale' => 'بيع جملة نقدي',
         'other' => 'أخرى',
     ],
 

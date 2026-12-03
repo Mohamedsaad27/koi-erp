@@ -29,14 +29,14 @@ class DemoDataSeederTest extends TestCase
 
         $this->seed(DemoDataSeeder::class);
 
-        $this->assertSame(5, Brand::query()->count());
-        $this->assertSame(16, Category::query()->count());
-        $this->assertSame(21, ProductVariant::query()->count());
-        $this->assertSame('KOI-000021', ProductVariant::query()->orderByDesc('id')->value('sku'));
+        $this->assertSame(12, Brand::query()->count());
+        $this->assertSame(22, Category::query()->count());
+        $this->assertSame(37, ProductVariant::query()->count());
+        $this->assertSame('KOI-000037', ProductVariant::query()->orderByDesc('id')->value('sku'));
         $this->assertSame(22, SupplierProduct::query()->count());
         $this->assertSame(22, SupplierPriceHistory::query()->where('actor_id', $owner->id)->count());
         $this->assertSame(9, Customer::query()->count());
-        $this->assertSame(6, StockLocation::query()->count());
+        $this->assertSame(3, StockLocation::query()->count());
         $this->assertSame(4, FinancialAccount::query()->count());
         $this->assertSame(0, JournalEntry::query()->count());
         $this->assertSame($owner->id, AuditLog::query()->where('action', 'product.created')->value('actor_id'));
@@ -49,7 +49,7 @@ class DemoDataSeederTest extends TestCase
         $this->seed(DemoDataSeeder::class);
         $this->seed(DemoDataSeeder::class);
 
-        $this->assertSame(21, ProductVariant::query()->count());
+        $this->assertSame(37, ProductVariant::query()->count());
         $this->assertSame(9, Customer::query()->count());
     }
 
@@ -67,6 +67,6 @@ class DemoDataSeederTest extends TestCase
         $this->seed(DatabaseSeeder::class);
 
         $this->assertSame(0, Brand::query()->count());
-        $this->assertSame(29, ChartAccount::query()->count());
+        $this->assertSame(30, ChartAccount::query()->count());
     }
 }

@@ -39,6 +39,13 @@ return [
         'categories' => 'التصنيفات',
         'brands' => 'الماركات',
         'locations' => 'مواقع المخزون',
+        'stock' => 'أرصدة المخزون',
+        'purchase_invoices' => 'فواتير الشراء',
+        'wholesale_sales' => 'مبيعات الجملة',
+        'cod_orders' => 'طلبات الدفع عند الاستلام',
+        'sales_returns' => 'مرتجعات المبيعات',
+        'shipments' => 'الشحنات',
+        'couriers' => 'شركات الشحن',
         'suppliers' => 'الموردون',
         'customers' => 'العملاء',
         'chart_of_accounts' => 'دليل الحسابات',
@@ -52,6 +59,8 @@ return [
         'groups' => [
             'overview' => 'نظرة عامة',
             'catalog' => 'الكتالوج والمخزون',
+            'purchasing' => 'المشتريات',
+            'sales' => 'المبيعات',
             'partners' => 'الموردون والعملاء',
             'finance' => 'المالية',
             'settings' => 'الإعدادات والمستخدمون',
@@ -105,6 +114,24 @@ return [
         'confirm' => 'تأكيد',
         'apply' => 'تطبيق',
         'reset' => 'إعادة تعيين',
+        'print' => 'طباعة',
+        'close' => 'إغلاق',
+    ],
+
+    'logo_alt' => 'شعار كوي لمستحضرات التجميل',
+
+    // Contact block in the footer of printed documents.
+    'print_contact' => [
+        'whatsapp' => 'واتساب',
+        'website' => 'الموقع',
+    ],
+
+    // Searchable item picker of invoice line editors.
+    'line_picker' => [
+        'search' => 'ابحث بالكود أو اسم الصنف أو الباركود',
+        'no_results' => 'لا توجد أصناف مطابقة.',
+        'unknown' => 'كود غير موجود في الأصناف المتاحة.',
+        'available' => 'المتاح:',
     ],
 
     'table' => [

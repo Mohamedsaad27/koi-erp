@@ -5,6 +5,9 @@ use App\Modules\Catalog\Providers\CatalogServiceProvider;
 use App\Modules\Customers\Providers\CustomersServiceProvider;
 use App\Modules\Finance\Providers\FinanceServiceProvider;
 use App\Modules\Inventory\Providers\InventoryServiceProvider;
+use App\Modules\Purchasing\Providers\PurchasingServiceProvider;
+use App\Modules\Sales\Providers\SalesServiceProvider;
+use App\Modules\Shipping\Providers\ShippingServiceProvider;
 use App\Modules\Suppliers\Providers\SuppliersServiceProvider;
 use App\Providers\AppServiceProvider;
 use App\Shared\Providers\SharedServiceProvider;
@@ -23,4 +26,7 @@ return [
     SuppliersServiceProvider::class,
     CustomersServiceProvider::class,
     InventoryServiceProvider::class,
+    PurchasingServiceProvider::class,
+    SalesServiceProvider::class,
+    ShippingServiceProvider::class,
 ];

@@ -43,6 +43,7 @@ Not a statutory accounting or tax opinion. Owner and accountant must approve rec
 | 6100 | Delivery expenses | Debit |
 | 6110 | COD fees | Debit |
 | 6120 | Return shipping | Debit |
+| 6130 | Purchase shipping | Debit |
 | 6200 | Packaging | Debit |
 | 6300 | Hosting | Debit |
 | 6400 | Development | Debit |
@@ -63,6 +64,7 @@ Tax control accounts added only after approved tax design. No assumed VAT rate o
 | Invoice recognized before ownership | Purchase clearing or approved advance classification | Supplier payable |
 | Receipt matched to earlier invoice | Inventory | Purchase clearing |
 | Direct landed cost incurred | Inventory | Cash/payable |
+| Purchase shipping paid with a cash purchase (owner decision 2026-12-04: expense, not landed cost) | Purchase shipping 6130 | Treasury (same account and journal as the invoice) |
 | Dispatch owned goods | Inventory in transit | Inventory |
 | Delivered COD collected by courier | Courier receivable | Website sales + shipping income |
 | Delivered without confirmed collection | Customer receivable | Sales + shipping income |

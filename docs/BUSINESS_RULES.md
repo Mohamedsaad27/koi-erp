@@ -14,6 +14,8 @@
 - **BR-CAT-07** Supplier catalog changes never rewrite past invoices.
 
 ## 2. Purchase lifecycle
+> **Owner decision 2026-12-02 (DECISIONS.md, Phase 3 decisions):** purchases are cash only; invoice, receipt and payment happen together in one operation into KOI's single warehouse. BR-PUR-01 (multi-step states), BR-PUR-02, BR-PUR-05, BR-PUR-06 and BR-PUR-08 do not apply to the MVP; BR-PUR-04 is reduced to recording the warehouse location. BR-PUR-03 and BR-PUR-07 still apply.
+
 - **BR-PUR-01** Draft → confirmed → partially received → completed; cancellation only for unreceived quantities or explicit reversal/return for posted quantities.
 - **BR-PUR-02** Payment state derived independently (unpaid/partial/paid).
 - **BR-PUR-03** Supplier invoice reference unique per supplier when present; internal reference always unique.
@@ -62,7 +64,7 @@
 ## 5. Returns
 - **BR-RET-01** Reference original sales item, shipment and quantity.
 - **BR-RET-02** Reject return greater than delivered minus prior returns.
-- **BR-RET-03** Track requested/approved/received/inspected/refunded separately; failed delivery is not a sales return.
+- **BR-RET-03** Track requested/approved/received/inspected/refunded separately; failed delivery is not a sales return. MVP (owner decision 2026-12-03, `DECISIONS.md`): received and inspected in one step with dates and actor on the return record; refunds tracked separately.
 - **BR-RET-04** Saleable return restores historical original COGS; damaged goods are quarantined and written off according to accounting policy.
 - **BR-RET-05** Refund cannot exceed actually collected net refundable value; allow partial.
 - **BR-RET-06** No duplicate restock or refund; record reason and actor.

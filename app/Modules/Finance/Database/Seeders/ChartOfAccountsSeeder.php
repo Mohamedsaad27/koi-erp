@@ -46,6 +46,7 @@ class ChartOfAccountsSeeder extends Seeder
         ['6100', 'مصروفات التوصيل', AccountType::Expense, NormalBalance::Debit, true],
         ['6110', 'رسوم التحصيل عند الاستلام', AccountType::Expense, NormalBalance::Debit, true],
         ['6120', 'مصروفات شحن المرتجعات', AccountType::Expense, NormalBalance::Debit, true],
+        ['6130', 'مصروفات شحن المشتريات', AccountType::Expense, NormalBalance::Debit, true],
         ['6200', 'مصروفات التغليف', AccountType::Expense, NormalBalance::Debit, true],
         ['6300', 'مصروفات الاستضافة', AccountType::Expense, NormalBalance::Debit, true],
         ['6400', 'مصروفات التطوير', AccountType::Expense, NormalBalance::Debit, true],

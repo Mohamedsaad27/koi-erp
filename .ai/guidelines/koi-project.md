@@ -1,6 +1,6 @@
 # KOI ERP Project Guidelines
 
-KOI ERP is an internal ERP for KOI Cosmetics (Egypt, EGP, 1–2 staff). It is not a storefront. The existing custom website owns storefront, cart and checkout and sells COD; pharmacies buy wholesale for cash; goods are physically held at multiple suppliers. The ERP handles purchasing, owned inventory, fulfillment, shipping, COD reconciliation, expenses, treasury and management accounting.
+KOI ERP is an internal ERP for KOI Cosmetics (Egypt, EGP, 1–2 staff). It is not a storefront. The existing custom website owns storefront, cart and checkout and sells COD; pharmacies buy wholesale for cash; KOI buys from suppliers for cash and keeps the goods in its single own warehouse (owner decision 2026-12-02). The ERP handles purchasing, owned inventory, fulfillment, shipping, COD reconciliation, expenses, treasury and management accounting.
 
 These KOI rules take precedence over generic Laravel defaults elsewhere in this file (for example default `app/Models` locations or "no new base folders"): the approved module layout is `app/Modules/{Name}` per `docs/MODULE_ARCHITECTURE.md`.
 

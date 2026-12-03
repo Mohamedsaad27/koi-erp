@@ -19,7 +19,7 @@ class ChartOfAccountsTest extends TestCase
     {
         $this->seed(ChartOfAccountsSeeder::class);
 
-        $this->assertSame(29, ChartAccount::query()->count());
+        $this->assertSame(30, ChartAccount::query()->count());
         $this->assertSame(
             ['1100', '1200', '1300'],
             ChartAccount::query()->where('posting_allowed', false)->orderBy('code')->pluck('code')->all(),
@@ -34,7 +34,7 @@ class ChartOfAccountsTest extends TestCase
 
         $this->seed(ChartOfAccountsSeeder::class);
 
-        $this->assertSame(29, ChartAccount::query()->count());
+        $this->assertSame(30, ChartAccount::query()->count());
         $this->assertSame('استضافة المواقع', ChartAccount::query()->where('code', '6300')->value('name_ar'));
     }
 

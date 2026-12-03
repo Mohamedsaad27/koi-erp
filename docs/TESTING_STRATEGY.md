@@ -10,8 +10,8 @@ Use one agreed Pest or PHPUnit style; real MySQL integration tests for locking, 
 |---|---|---|
 | T01 | Same SKU added twice | DB uniqueness rejects duplicate |
 | T02 | Supplier availability 100, KOI owns 0 | Owned valuation and saleable owned stock zero |
-| T03 | Invoice before ownership | No stock increase; approved clearing treatment |
-| T04 | Partial receipt, repeat receipt event | Only accepted qty posted once; remaining qty correct |
+| T03 | Invoice before ownership | Not applicable while purchases are cash-and-carry (2026-12-02) |
+| T04 | Repeat cash purchase submission (same operation key) | One invoice, stock and journal posted once |
 | T05 | Same supplier invoice reference | Rejected duplicate; other supplier allowed |
 | T06 | Buy 100@80 then 50@100, no sales | 150 units, 13000 value, average about 86.6667 |
 | T07 | Concurrent reservation of last unit | One succeeds, no negative availability |
@@ -24,7 +24,7 @@ Use one agreed Pest or PHPUnit style; real MySQL integration tests for locking, 
 | T14 | Fee already accrued then deducted | Payable clears, expense not duplicated |
 | T15 | Wholesale cash sale | Revenue and cash recognized correctly, stock reduced |
 | T16 | Partial split delivery | Only delivered quantities and cost recognized |
-| T17 | Saleable partial return after new purchase | Original cost restored; refund bounded |
+| T17 | Saleable partial return after new purchase | Original cost restored; refund bounded (automated: `tests/Feature/Sales/SalesReturnTest.php`, 4C) |
 | T18 | Expired/quarantined batch allocation | Rejected; FEFO selects eligible batch |
 | T19 | Internal stock transfer | Quantity moves; total value unchanged |
 | T20 | Expense paid after accrual | Payable clears, expense once |

@@ -47,54 +47,82 @@
                 </button>
             </div>
 
-            <nav class="flex-1 space-y-2 overflow-y-auto px-3 py-4">
-                <x-nav-group :caption="__('ui.nav.groups.overview')">
+            {{-- Scrolls when the menu is taller than the screen, without a visible scrollbar. --}}
+            <nav class="flex-1 space-y-2 overflow-y-auto px-3 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                <x-nav-group>
                     <x-nav-link :href="route('dashboard')" icon="home" :active="request()->routeIs('dashboard')">
                         {{ __('ui.nav.dashboard') }}
                     </x-nav-link>
                 </x-nav-group>
 
-                <x-nav-group :caption="__('ui.nav.groups.catalog')">
-                    <x-nav-link :href="route('catalog.products.index')" icon="box" :active="request()->routeIs('catalog.products.*', 'catalog.variants.*')">
+                <x-nav-group key="catalog" icon="box" :caption="__('ui.nav.groups.catalog')" :active="request()->routeIs('catalog.*', 'inventory.*')">
+                    <x-nav-link nested :href="route('catalog.products.index')" icon="box" :active="request()->routeIs('catalog.products.*', 'catalog.variants.*')">
                         {{ __('ui.nav.products') }}
                     </x-nav-link>
-                    <x-nav-link :href="route('catalog.categories.index')" icon="menu" :active="request()->routeIs('catalog.categories.*')">
+                    <x-nav-link nested :href="route('catalog.categories.index')" icon="menu" :active="request()->routeIs('catalog.categories.*')">
                         {{ __('ui.nav.categories') }}
                     </x-nav-link>
-                    <x-nav-link :href="route('catalog.brands.index')" icon="shield" :active="request()->routeIs('catalog.brands.*')">
+                    <x-nav-link nested :href="route('catalog.brands.index')" icon="shield" :active="request()->routeIs('catalog.brands.*')">
                         {{ __('ui.nav.brands') }}
                     </x-nav-link>
-                    <x-nav-link :href="route('inventory.locations.index')" icon="home" :active="request()->routeIs('inventory.locations.*')">
+                    <x-nav-link nested :href="route('inventory.stock.index')" icon="box" :active="request()->routeIs('inventory.stock.*')">
+                        {{ __('ui.nav.stock') }}
+                    </x-nav-link>
+                    <x-nav-link nested :href="route('inventory.locations.index')" icon="home" :active="request()->routeIs('inventory.locations.*')">
                         {{ __('ui.nav.locations') }}
                     </x-nav-link>
                 </x-nav-group>
 
-                <x-nav-group :caption="__('ui.nav.groups.partners')">
-                    <x-nav-link :href="route('suppliers.index')" icon="truck" :active="request()->routeIs('suppliers.*')">
+                <x-nav-group key="purchasing" icon="receipt" :caption="__('ui.nav.groups.purchasing')" :active="request()->routeIs('purchasing.*')">
+                    <x-nav-link nested :href="route('purchasing.invoices.index')" icon="receipt" :active="request()->routeIs('purchasing.invoices.*')">
+                        {{ __('ui.nav.purchase_invoices') }}
+                    </x-nav-link>
+                </x-nav-group>
+
+                <x-nav-group key="sales" icon="wallet" :caption="__('ui.nav.groups.sales')" :active="request()->routeIs('sales.*', 'shipping.*')">
+                    <x-nav-link nested :href="route('sales.wholesale.index')" icon="wallet" :active="request()->routeIs('sales.wholesale.*')">
+                        {{ __('ui.nav.wholesale_sales') }}
+                    </x-nav-link>
+                    <x-nav-link nested :href="route('sales.orders.index')" icon="receipt" :active="request()->routeIs('sales.orders.*')">
+                        {{ __('ui.nav.cod_orders') }}
+                    </x-nav-link>
+                    <x-nav-link nested :href="route('sales.returns.index')" icon="return" :active="request()->routeIs('sales.returns.*')">
+                        {{ __('ui.nav.sales_returns') }}
+                    </x-nav-link>
+                    <x-nav-link nested :href="route('shipping.shipments.index')" icon="box" :active="request()->routeIs('shipping.shipments.*')">
+                        {{ __('ui.nav.shipments') }}
+                    </x-nav-link>
+                    <x-nav-link nested :href="route('shipping.couriers.index')" icon="truck" :active="request()->routeIs('shipping.couriers.*')">
+                        {{ __('ui.nav.couriers') }}
+                    </x-nav-link>
+                </x-nav-group>
+
+                <x-nav-group key="partners" icon="user" :caption="__('ui.nav.groups.partners')" :active="request()->routeIs('suppliers.*', 'customers.*')">
+                    <x-nav-link nested :href="route('suppliers.index')" icon="truck" :active="request()->routeIs('suppliers.*')">
                         {{ __('ui.nav.suppliers') }}
                     </x-nav-link>
-                    <x-nav-link :href="route('customers.index')" icon="user" :active="request()->routeIs('customers.*')">
+                    <x-nav-link nested :href="route('customers.index')" icon="user" :active="request()->routeIs('customers.*')">
                         {{ __('ui.nav.customers') }}
                     </x-nav-link>
                 </x-nav-group>
 
                 @can('view-finance')
-                    <x-nav-group :caption="__('ui.nav.groups.finance')">
-                        <x-nav-link :href="route('finance.journals.index')" icon="receipt" :active="request()->routeIs('finance.journals.*')">
+                    <x-nav-group key="finance" icon="chart" :caption="__('ui.nav.groups.finance')" :active="request()->routeIs('finance.*')">
+                        <x-nav-link nested :href="route('finance.journals.index')" icon="receipt" :active="request()->routeIs('finance.journals.*')">
                             {{ __('ui.nav.journals') }}
                         </x-nav-link>
-                        <x-nav-link :href="route('finance.financial-accounts.index')" icon="wallet" :active="request()->routeIs('finance.financial-accounts.*')">
+                        <x-nav-link nested :href="route('finance.financial-accounts.index')" icon="wallet" :active="request()->routeIs('finance.financial-accounts.*')">
                             {{ __('ui.nav.financial_accounts') }}
                         </x-nav-link>
-                        <x-nav-link :href="route('finance.accounts.index')" icon="chart" :active="request()->routeIs('finance.accounts.*')">
+                        <x-nav-link nested :href="route('finance.accounts.index')" icon="chart" :active="request()->routeIs('finance.accounts.*')">
                             {{ __('ui.nav.chart_of_accounts') }}
                         </x-nav-link>
                     </x-nav-group>
                 @endcan
 
                 @can('manage-users')
-                    <x-nav-group :caption="__('ui.nav.groups.settings')">
-                        <x-nav-link :href="route('access.users.index')" icon="users" :active="request()->routeIs('access.users.*')">
+                    <x-nav-group key="settings" icon="shield" :caption="__('ui.nav.groups.settings')" :active="request()->routeIs('access.users.*')">
+                        <x-nav-link nested :href="route('access.users.index')" icon="users" :active="request()->routeIs('access.users.*')">
                             {{ __('ui.nav.users') }}
                         </x-nav-link>
                     </x-nav-group>

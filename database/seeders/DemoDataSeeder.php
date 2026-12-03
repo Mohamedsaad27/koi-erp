@@ -75,8 +75,8 @@ class DemoDataSeeder extends Seeder
         DB::transaction(function () {
             $categories = $this->categories();
             $variants = $this->products($this->brands(), $categories);
-            $suppliers = $this->suppliersWithOffers($variants);
-            $this->locations($suppliers);
+            $this->suppliersWithOffers($variants);
+            $this->locations();
             $this->customers();
             $this->treasuryAccounts();
         });
@@ -92,7 +92,10 @@ class DemoDataSeeder extends Seeder
         $save = app(SaveBrand::class);
         $brands = [];
 
-        foreach ([self::MARKER_BRAND, 'لومينا', 'نقاء', 'زهرة النيل', 'دِرما بلس'] as $name) {
+        $names = [self::MARKER_BRAND, 'لومينا', 'نقاء', 'زهرة النيل', 'دِرما بلس',
+            'دوف', 'ديزار', 'ديرما رول', 'افريكانا', 'بيندولين', 'زيرو فريز', 'وان بوند'];
+
+        foreach ($names as $name) {
             $brands[$name] = $save->handle(null, $name)->id;
         }
 
@@ -106,10 +109,10 @@ class DemoDataSeeder extends Seeder
     {
         $save = app(SaveCategory::class);
         $tree = [
-            'العناية بالبشرة' => ['سيروم', 'مرطبات', 'غسول ومنظفات', 'واقي شمس'],
-            'العناية بالشعر' => ['شامبو', 'زيوت الشعر', 'ماسكات الشعر'],
+            'العناية بالبشرة' => ['سيروم', 'مرطبات', 'غسول ومنظفات', 'واقي شمس', 'أدوات العناية'],
+            'العناية بالشعر' => ['شامبو', 'زيوت الشعر', 'ماسكات الشعر', 'سيروم الشعر', 'بلسم'],
             'المكياج' => ['أحمر شفاه', 'كريم أساس', 'ماسكارا'],
-            'العناية بالجسم' => ['لوشن الجسم', 'مزيل عرق'],
+            'العناية بالجسم' => ['لوشن الجسم', 'مزيل عرق', 'سائل استحمام', 'صابون', 'عطور وبودي سبلاش'],
         ];
         $ids = [];
 
@@ -185,6 +188,52 @@ class DemoDataSeeder extends Seeder
             ]],
             ['دِرما بلس', 'مزيل عرق', 'مزيل عرق رول أون', null, [
                 [null, '145', '112.5', 25, '6223000500025'],
+            ]],
+            // Pharmacy range. Prices are placeholders to be corrected by the owner;
+            // the Zero Freeze and One Bond wholesale prices match a real pharmacy invoice.
+            ['دوف', 'مزيل عرق', 'دوف سبراي', null, [
+                ['150 مل أوريجنال', '165', '135', 10, null],
+                ['150 مل رمان', '165', '135', 10, null],
+            ]],
+            ['ديزار', 'سيروم', 'ديزار سيرم للبشرة فيتامين سي', null, [
+                ['30 مل', '350', '280', 5, null],
+            ]],
+            ['ديرما رول', 'أدوات العناية', 'ديرما رول', null, [
+                ['مقاس 0.75 مل', '220', '175', 5, null],
+                ['مقاس 1 مل', '220', '175', 5, null],
+            ]],
+            ['افريكانا', 'بلسم', 'افريكانا ليف ان بلسم بالزبدة', null, [
+                ['225 مل', '190', '150', 5, null],
+            ]],
+            ['افريكانا', 'ماسكات الشعر', 'افريكانا ماسك الشعر', null, [
+                ['225 مل', '210', '165', 5, null],
+            ]],
+            ['بيندولين', 'سائل استحمام', 'بيندولين سائل استحمام', null, [
+                ['300 مل', '140', '110', 5, null],
+            ]],
+            ['افريكانا', 'صابون', 'افريكانا صابون مغربي', null, [
+                ['300 جم', '120', '95', 5, null],
+            ]],
+            ['افريكانا', 'شامبو', 'افريكانا شامبو', null, [
+                ['225 جم', '180', '140', 5, null],
+            ]],
+            ['زيرو فريز', 'سيروم الشعر', 'زيرو فريز سيرم الشعر بالكيراتين', null, [
+                ['148 مل', '350', '278', 5, null],
+            ]],
+            ['زيرو فريز', 'سيروم الشعر', 'زيرو فريز سيرم الشعر بزبدة الشيا', null, [
+                ['148 مل', '350', '278', 5, null],
+            ]],
+            ['وان بوند', 'غسول ومنظفات', 'وان بوند غسول مطهر للرجال', null, [
+                ['300 مل', '250', '200', 5, null],
+            ]],
+            ['وان بوند', 'سائل استحمام', 'وان بوند سائل استحمام 3×1', null, [
+                ['500 مل', '250', '200', 5, null],
+            ]],
+            ['وان بوند', 'عطور وبودي سبلاش', 'وان بوند بودي سبلاش', null, [
+                ['200 مل', '250', '200', 5, null],
+            ]],
+            ['وان بوند', 'عطور وبودي سبلاش', 'وان بوند برفان', null, [
+                ['100 مل', '300', '240', 5, null],
             ]],
         ];
 
@@ -273,18 +322,12 @@ class DemoDataSeeder extends Seeder
     }
 
     /**
-     * One location per main supplier holding KOI goods, plus the office.
-     *
-     * @param  array<string, Supplier>  $suppliers
+     * KOI's single own warehouse (owner decision 2026-12-02: purchased goods are
+     * kept in KOI's warehouse, not at suppliers).
      */
-    private function locations(array $suppliers): void
+    private function locations(): void
     {
-        $create = app(CreateStockLocation::class);
-
-        $create->handle('مخزن مصنع الريادة - 6 أكتوبر', LocationType::Supplier, $suppliers['مصنع الريادة لمستحضرات التجميل']->id);
-        $create->handle('مخزن النيل - وسط البلد', LocationType::Supplier, $suppliers['شركة النيل للتوزيع']->id);
-        $create->handle('مخزن الشفاء - الإسكندرية', LocationType::Supplier, $suppliers['مؤسسة الشفاء للمستلزمات']->id);
-        $create->handle('مكتب كوي', LocationType::Internal, null);
+        app(CreateStockLocation::class)->handle('مخزن كوي الرئيسي', LocationType::Internal, null);
     }
 
     private function customers(): void

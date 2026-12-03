@@ -146,3 +146,30 @@
 [x-cloak] {
     display: none !important;
 }
+
+/* Printed documents (DESIGN.md §12): A4, white paper, black text, table headers repeat. */
+@media print {
+    /* Zero page margin stops the browser printing its own header/footer (URL,
+       title, date, page count); the 14mm paper margin is padding on the print
+       layout's <main>, cloned onto every page. */
+    @page {
+        size: A4;
+        margin: 0;
+    }
+
+    body {
+        background: #fff;
+        color: #000;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    thead {
+        display: table-header-group;
+    }
+
+    tr,
+    .print-keep {
+        break-inside: avoid;
+    }
+}

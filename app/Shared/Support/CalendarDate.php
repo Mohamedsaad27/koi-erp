@@ -16,4 +16,12 @@ final class CalendarDate
 
         return checkdate((int) $parts[2], (int) $parts[3], (int) $parts[1]);
     }
+
+    /**
+     * Today's business date in the display timezone (Africa/Cairo), as `Y-m-d`.
+     */
+    public static function today(): string
+    {
+        return now(config('app.display_timezone', 'Africa/Cairo'))->toDateString();
+    }
 }
